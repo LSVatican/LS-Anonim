@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS Anonim - Inbox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="notif-container"></div>
+    <div class="watermark">LS Vatican | v1.0.2</div>
+
+    <button id="menu-trigger" class="btn-glow" style="position:fixed; top:20px; left:20px;" onclick="toggleSidebar()">☰</button>
+
+    <div id="sidebar">
+        <button class="btn-glow" onclick="toggleSidebar()">✕ Tutup</button>
+        <h3 style="color: var(--pink-main);">Menu</h3>
+        <hr border="1" color="#ff75a0">
+        <div id="auth-menu" style="display: none;">
+            <p onclick="showPopup('profile-popup')" style="cursor:pointer">👤 Profile</p>
+            <p onclick="copyShareLink()" style="cursor:pointer">🔗 Salin Link Share</p>
+            <p onclick="confirmLogout()" style="cursor:pointer; color: #ff4d4d;">🚪 Logout</p>
+            <p onclick="confirmDelete()" style="cursor:pointer; color: #ff0000; font-size: 12px; margin-top: 50px;">⚠ Hapus Akun</p>
+        </div>
+        <div id="guest-menu">
+            <button class="btn-glow" onclick="showPopup('auth-popup')">Sign In / Up</button>
+        </div>
+    </div>
+
+    <div style="padding: 80px 20px;">
+        <center>
+            <h1 style="text-shadow: 0 0 10px var(--pink-main);">LS Anonim</h1>
+            <div id="profile-display" style="margin-bottom: 20px;"></div>
+        </center>
+
+        <div id="inbox-container">
+            <p style="text-align:center; opacity:0.5;">Silahkan Login untuk melihat pesan.</p>
+        </div>
+    </div>
+
+    <div id="auth-popup" class="popup-overlay">
+        <div class="popup-content glass-card">
+            <h2 id="auth-title">Sign In</h2>
+            <input type="text" id="auth-name" placeholder="Nama Lengkap (Untuk Sign Up)">
+            <input type="text" id="auth-user" placeholder="Username">
+            <input type="password" id="auth-pass" placeholder="Password">
+            <button class="btn-glow" onclick="handleAuth()">Submit</button>
+            <p onclick="toggleAuthMode()" id="auth-switch" style="font-size: 12px; cursor:pointer; margin-top:10px;">Belum punya akun? Sign Up</p>
+            <button onclick="hidePopup('auth-popup')">Batal</button>
+        </div>
+    </div>
+
+    <div id="profile-popup" class="popup-overlay">
+        <div class="popup-content glass-card">
+            <h2>Edit Profil</h2>
+            <img id="prev-img" src="" style="width:80px; height:80px; border-radius:50%; border:var(--stroke); object-fit:cover; display:none;">
+            <input type="file" id="up-photo" accept="image/*" onchange="previewFile()">
+            <input type="text" id="up-name" placeholder="Nama Baru">
+            <input type="text" id="up-user" placeholder="Username Baru">
+            <input type="password" id="up-pass" placeholder="Password Baru">
+            <button class="btn-glow" onclick="updateProfile()">Simpan Perubahan</button>
+            <button onclick="hidePopup('profile-popup')">Batal</button>
+        </div>
+    </div>
+
+    <div id="confirm-popup" class="popup-overlay">
+        <div class="popup-content glass-card">
+            <h3 id="confirm-msg">Apakah anda yakin?</h3>
+            <div id="delete-area" style="display:none;">
+                <p>Masukkan kode ini: <b id="random-code" style="color:var(--pink-main)"></b></p>
+                <input type="text" id="confirm-code-input" placeholder="Ketik kode di atas">
+            </div>
+            <button class="btn-glow" id="confirm-yes">Ya</button>
+            <button onclick="hidePopup('confirm-popup')">Batal</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

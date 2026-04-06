@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Pesan Anonim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="notif-container"></div>
+    <div class="watermark">LS Vatican</div>
+
+    <div style="padding: 50px 20px; text-align: center;">
+        <div class="glass-card" style="padding: 30px;">
+            <img id="target-photo" src="https://via.placeholder.com/80" style="width:80px; height:80px; border-radius:50%; border:var(--stroke);">
+            <h2 id="target-name">Memuat...</h2>
+            <p>Kirim pesan anonim ke <span id="target-user">@user</span></p>
+            
+            <textarea id="msg-input" placeholder="Tulis pesan rahasia di sini..." style="width:100%; height:150px; background:transparent; border:var(--stroke); color:white; border-radius:10px; padding:10px; box-sizing:border-box;"></textarea>
+            
+            <button class="btn-glow" style="margin-top:20px; width:100%;" onclick="sendMessage()">Kirim Sekarang 🚀</button>
+        </div>
+        <p style="margin-top: 20px; font-size: 12px; opacity: 0.5;">Dibuat dengan LS Anonim</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Logika khusus halaman pengirim
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUsername = urlParams.get('user');
+        const users = JSON.parse(localStorage.getItem('ls_users') || '[]');
+        const target = users.find(u => u.username === targetUsername);
+
+        if(target) {
+            document.getElementById('target-name').innerText = target.name;
+            document.getElementById('target-user').innerText = '@' + target.username;
+            if(target.photo) document.getElementById('target-photo').src = target.photo;
+        } else {
+            document.body.innerHTML = "<center><h1>User tidak ditemukan!</h1></center>";
+        }
+
+        function sendMessage() {
+            const text = document.getElementById('msg-input').value;
+            if(!text) return notify("Pesan tidak boleh kosong!");
+
+            let messages = JSON.parse(localStorage.getItem('ls_messages') || '[]');
+            messages.push({
+                to: targetUsername,
+                text: text,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem('ls_messages', JSON.stringify(messages));
+            
+            notify("Pesan anonim terkirim!");
+            document.getElementById('msg-input').value = "";
+        }
+    </script>
+</body>
+</html>
